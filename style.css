@@ -20,69 +20,18 @@
 
 
 .running-section { background: var(--paper); max-width: none; }
-
-.running-section > * {
-    max-width: 1400px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.running-intro {
-    max-width: 620px !important;
-    margin: -15px auto 55px 5vw !important;
-}
-
-.running-intro p {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 26px;
-    line-height: 1.25;
-    color: #4e5751;
-}
-
-.running-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-}
-
-.running-card {
-    background: var(--cream);
-}
-
-.running-photo {
-    aspect-ratio: 1.05 / 1;
-}
-
-.running-card-content {
-    padding: 30px;
-}
-
-.running-card h3 {
-    font-size: 34px;
-    margin-bottom: 12px;
-}
-
-.running-card p:not(.eyebrow) {
-    color: var(--muted);
-    font-size: 14px;
-    max-width: 370px;
-}
-
-.photo-road {
-    background: linear-gradient(145deg,#a7aaa0,#69736a 48%,#343d37);
-}
-
-.photo-trail {
-    background: linear-gradient(145deg,#9ca795,#5c6e5d 48%,#293a2d);
-}
-
-.photo-training {
-    background: linear-gradient(145deg,#aaa69b,#77766c 48%,#3e403b);
-}
-
-.photo-race {
-    background: linear-gradient(145deg,#aaa18d,#6e7060 48%,#34382d);
-}
+.running-section > * { max-width: 1400px; margin-left: auto; margin-right: auto; }
+.running-intro { max-width: 620px !important; margin: -15px auto 55px 5vw !important; }
+.running-intro p { font-family: "Playfair Display", Georgia, serif; font-size: 26px; line-height: 1.25; color: #4e5751; }
+.running-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.running-card { background: var(--cream); }
+.running-photo { aspect-ratio: 1.05 / 1; }
+.running-card-content { padding: 30px; }
+.running-card h3 { font-size: 34px; margin-bottom: 12px; }
+.running-card p:not(.eyebrow) { color: var(--muted); font-size: 14px; max-width: 370px; }
+.photo-road { background: linear-gradient(145deg,#a7aaa0,#69736a 48%,#343d37); }
+.photo-trail { background: linear-gradient(145deg,#9ca795,#5c6e5d 48%,#293a2d); }
+.photo-race { background: linear-gradient(145deg,#aaa18d,#6e7060 48%,#34382d); }
 
 @media(max-width:1000px) {
   .running-grid { grid-template-columns: 1fr; }
@@ -94,4 +43,59 @@
   .running-intro p { font-size: 22px; }
   .running-card { display: block; }
   .running-photo { aspect-ratio: 1.15 / 1; }
+}
+
+/* =========================================================
+   PAGINE SEZIONE — CORSA / ESCURSIONI / ATTREZZATURA / DIARIO / CHI SONO
+   ========================================================= */
+.page{max-width:1500px;margin:0 auto}
+.hero{padding:150px 5vw 105px}
+.eyebrow,.section-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(60px,8vw,120px);font-weight:400;line-height:.92;letter-spacing:-.045em;margin:24px 0 35px}
+.hero-intro{max-width:720px;font-family:"Playfair Display",Georgia,serif;font-size:25px;line-height:1.35}
+.section{padding:0 5vw 120px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:45px}
+.section h2{font-family:"Playfair Display",Georgia,serif;font-size:48px;font-weight:400;letter-spacing:-.03em;margin:14px 0 0}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px}
+.intro-copy{max-width:650px;font-size:16px;line-height:1.7}
+.intro-copy p{margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.card{border-top:1px solid var(--line);padding-top:25px;min-height:190px}
+.card h3{font-family:"Playfair Display",Georgia,serif;font-size:31px;font-weight:400;margin:0 0 12px}
+.card p{color:var(--muted);line-height:1.6;margin:0 0 25px}
+.card-link{text-transform:uppercase;letter-spacing:.12em;font-size:11px;text-decoration:underline;text-underline-offset:5px}
+.data-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.data{padding:35px 20px;border-right:1px solid var(--line)}
+.data:last-child{border-right:0}
+.data strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:35px;font-weight:400}
+.data span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.placeholder{border:1px dashed #bbbdb6;padding:35px;color:var(--muted);min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center}
+.dark-box{background:var(--ink);color:white;padding:65px}
+.dark-box .section-label{color:#b9c0ba}
+.dark-box h2{color:white}
+.dark-box p{max-width:700px;color:rgba(255,255,255,.78);line-height:1.7}
+.button{display:inline-block;margin-top:22px;padding:13px 22px;border:1px solid currentColor;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+@media(max-width:1000px){
+  .main-nav{display:none}
+  .intro-grid{grid-template-columns:1fr;gap:35px}
+  .cards{grid-template-columns:1fr}
+  .data-grid{grid-template-columns:repeat(2,1fr)}
+  .data:nth-child(2){border-right:0}
+  .data:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .site-footer{grid-template-columns:1fr}
+  .site-footer .footer-socials{justify-content:flex-start}
+}
+@media(max-width:650px){
+  .site-header{height:70px;padding:0 5vw}
+  .header-right{gap:12px}
+  .hero{padding:105px 6vw 75px}
+  .hero h1{font-size:clamp(52px,15vw,82px)}
+  .hero-intro{font-size:21px}
+  .section{padding:0 6vw 80px}
+  .section h2{font-size:38px}
+  .data-grid{grid-template-columns:1fr}
+  .data{border-right:0!important;border-bottom:1px solid var(--line)}
+  .data:last-child{border-bottom:0}
+  .dark-box{padding:40px 25px}
+  .footer-links{flex-wrap:wrap}
 }
