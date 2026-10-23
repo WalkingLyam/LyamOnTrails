@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "activities": [
+    {
+      "id": "monte-vettore-2026-09",
+      "title": "Monte Vettore",
+      "date": "2026-09-12",
+      "location": "Marche · Monti Sibillini",
+      "distance_km": 11.4,
+      "duration": "5h 16'",
+      "elevation_gain_m": 1180,
+      "elevation_loss_m": 1160,
+      "description": "Escursione effettuata durante il viaggio sui Monti Sibillini, registrata come attività separata dal Grande Anello dei Sibillini.",
+      "komoot_url": "https://www.komoot.com/it-it/user/556538882209",
+      "diary_url": "diario-gas.html"
+    }
+  ]
+}

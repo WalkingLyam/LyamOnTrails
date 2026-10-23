@@ -1,1 +1,458 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Corsa — LYAM ON TRAIL</title><meta name="description" content="Corsa su strada, trail, allenamento e gare: il percorso di Lyam nella corsa."><link rel="stylesheet" href="style.css"></head><body><header class="site-header"><a href="index.html" class="logo">LYAM <span>ON TRAIL</span></a><nav class="main-nav"><a href="cammini.html">Cammini &amp; Trekking</a><a href="corsa.html" class="active">Corsa</a><a href="escursioni.html">Escursioni</a><a href="attrezzatura.html">Attrezzatura</a><a href="diario.html">Diario</a><a href="chi-sono.html">Chi sono</a></nav><div class="header-right"><div class="social-icons" aria-label="Social"><a href="https://www.instagram.com/lyam.danese" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/17211c" alt=""></a><a href="https://www.strava.com/athletes/113927710" class="social-icon" target="_blank" rel="noopener" aria-label="Strava"><img src="https://cdn.simpleicons.org/strava/17211c" alt=""></a><a href="https://www.komoot.com/it-it/user/556538882209" class="social-icon" target="_blank" rel="noopener" aria-label="Komoot"><img src="https://cdn.simpleicons.org/komoot/17211c" alt=""></a></div><div class="language-switcher"><span class="active">IT</span><span>EN</span></div></div></header><main class="page"><section class="hero"><div class="eyebrow">CORSA · STRADA · TRAIL · ALLENAMENTO</div><h1>Corsa</h1><div class="hero-intro">Dall’asfalto ai sentieri. Un archivio in crescita tra allenamenti, trail e gare.</div></section><section class="section"><div class="section-heading"><div><div class="section-label">01 — LE DISCIPLINE</div><h2>Il mio modo di correre.</h2></div></div><div class="cards"><article class="card"><h3>Strada</h3><p>Allenamenti e corse su strada. Dati, progressi e percorsi saranno raccolti qui.</p><a class="card-link" href="#">Pagina in costruzione →</a></article><article class="card"><h3>Trail</h3><p>Dal sentiero alle gare trail: percorsi, preparazione e risultati.</p><a class="card-link" href="#">Pagina in costruzione →</a></article><article class="card"><h3>Allenamento</h3><p>Una sezione dedicata ai programmi, alle sessioni e all’evoluzione della forma fisica.</p><a class="card-link" href="#">Pagina in costruzione →</a></article><article class="card"><h3>Le gare che ho corso</h3><p>Archivio delle gare con distanza, dislivello, tempo, risultato e racconto personale.</p><a class="card-link" href="#">Pagina in costruzione →</a></article></div></section><section class="section"><div class="dark-box"><div class="section-label">02 — DATI</div><h2>I numeri della corsa.</h2><p>Questa area sarà collegata ai tuoi dati reali e potrà raccogliere progressi, gare, allenamenti e statistiche senza inventare alcun dato.</p></div></section></main><footer class="site-footer"><div class="footer-brand">LYAM <span>ON TRAIL</span></div><nav class="footer-links"><a href="cammini.html">Cammini &amp; Trekking</a><a href="corsa.html" class="active">Corsa</a><a href="escursioni.html">Escursioni</a><a href="attrezzatura.html">Attrezzatura</a><a href="diario.html">Diario</a><a href="chi-sono.html">Chi sono</a></nav><div class="footer-socials"><a href="https://www.instagram.com/lyam.danese" target="_blank" rel="noopener">Instagram</a><a href="https://www.strava.com/athletes/113927710" target="_blank" rel="noopener">Strava</a><a href="https://www.komoot.com/it-it/user/556538882209" target="_blank" rel="noopener">Komoot</a></div><p class="copyright">© 2026 LYAM ON TRAIL</p></footer></body></html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="La corsa di LYAM ON TRAIL: strada, trail, allenamento e gare, tra asfalto e sentieri.">
+
+<title>Corsa — LYAM ON TRAIL</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* =========================================================
+   CORSA — stili specifici della pagina
+   ========================================================= */
+
+.running-hero {
+    min-height: 62vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 90px 5vw;
+    border-bottom: 1px solid rgba(23,33,28,.16);
+}
+
+.running-hero-inner {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+}
+
+.running-hero h1 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: .9;
+    max-width: 900px;
+    margin: 18px 0 28px;
+    font-weight: 500;
+    letter-spacing: -.04em;
+}
+
+.running-hero p:not(.eyebrow) {
+    max-width: 650px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.running-section {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    padding: 110px 0;
+}
+
+.running-section + .running-section {
+    border-top: 1px solid rgba(23,33,28,.16);
+}
+
+.running-section-heading {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+
+.running-section-heading h2 {
+    margin: 0;
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -.03em;
+}
+
+.running-section-heading p:last-child {
+    max-width: 650px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+.running-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgba(23,33,28,.18);
+    border: 1px solid rgba(23,33,28,.18);
+}
+
+.running-card {
+    background: var(--bg, #faf9f5);
+    padding: 42px;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.running-card-number {
+    font-size: .72rem;
+    letter-spacing: .14em;
+    opacity: .55;
+}
+
+.running-card h3 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin: 30px 0 12px;
+}
+
+.running-card p {
+    max-width: 480px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.running-card-link {
+    margin-top: 30px;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.running-note {
+    padding: 50px;
+    background: #17211c;
+    color: #faf9f5;
+}
+
+.running-note h2 {
+    margin: 0 0 20px;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.running-note p {
+    max-width: 700px;
+    line-height: 1.75;
+    opacity: .82;
+}
+
+.running-note a {
+    display: inline-block;
+    margin-top: 20px;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.running-goals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(23,33,28,.18);
+    border-bottom: 1px solid rgba(23,33,28,.18);
+}
+
+.running-goal {
+    padding: 42px 28px;
+    border-right: 1px solid rgba(23,33,28,.18);
+}
+
+.running-goal:last-child {
+    border-right: 0;
+}
+
+.running-goal span {
+    display: block;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .6;
+    margin-bottom: 12px;
+}
+
+.running-goal strong {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+
+.running-goal p {
+    margin: 12px 0 0;
+    line-height: 1.6;
+    font-size: .95rem;
+}
+
+.running-follow {
+    text-align: center;
+    padding-bottom: 130px;
+}
+
+.running-follow h2 {
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-weight: 500;
+    letter-spacing: -.03em;
+    margin: 15px 0 35px;
+}
+
+.running-follow-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.running-follow-links a {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+@media (max-width: 800px) {
+    .running-hero {
+        min-height: 55vh;
+        padding: 70px 5vw;
+    }
+
+    .running-section {
+        padding: 80px 0;
+    }
+
+    .running-section-heading {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    .running-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .running-goals {
+        grid-template-columns: 1fr;
+    }
+
+    .running-goal {
+        border-right: 0;
+        border-bottom: 1px solid rgba(23,33,28,.18);
+    }
+
+    .running-goal:last-child {
+        border-bottom: 0;
+    }
+
+    .running-note {
+        padding: 35px 25px;
+    }
+
+    .running-follow-links {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="logo" href="index.html">
+        LYAM <span>ON TRAIL</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="cammini.html">Cammini & Trekking</a>
+        <a href="corsa.html" class="active">Corsa</a>
+        <a href="escursioni.html">Escursioni</a>
+        <a href="attrezzatura.html">Attrezzatura</a>
+        <a href="diario.html">Diario</a>
+        <a href="chi-sono.html">Chi sono</a>
+    </nav>
+
+    <div class="header-right">
+        <div class="social-icons" aria-label="Social">
+            <a href="https://www.instagram.com/lyam.danese" aria-label="Instagram" title="Instagram" class="social-icon" target="_blank" rel="noopener">
+                <img src="https://cdn.simpleicons.org/instagram/17211c" alt="">
+            </a>
+            <a href="https://www.strava.com/athletes/113927710" aria-label="Strava" title="Strava" class="social-icon" target="_blank" rel="noopener">
+                <img src="https://cdn.simpleicons.org/strava/17211c" alt="">
+            </a>
+            <a href="https://www.komoot.com/it-it/user/556538882209" aria-label="Komoot" title="Komoot" class="social-icon" target="_blank" rel="noopener">
+                <img src="https://cdn.simpleicons.org/komoot/17211c" alt="">
+            </a>
+        </div>
+
+        <div class="language-switcher">
+            <span class="active">IT</span>
+            <span>EN</span>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<section class="running-hero">
+    <div class="running-hero-inner">
+        <p class="eyebrow">CORSA · STRADA · TRAIL · ALLENAMENTO</p>
+        <h1>Dall’asfalto<br>ai sentieri.</h1>
+        <p>
+            La corsa è il modo più semplice per continuare a muoversi
+            anche quando non c’è una montagna davanti. Strada, trail,
+            allenamento e gare fanno parte dello stesso percorso.
+        </p>
+    </div>
+</section>
+
+<section class="running-section">
+    <div class="running-section-heading">
+        <div>
+            <p class="eyebrow">01 — LE DISCIPLINE</p>
+            <h2>Quattro modi<br>di correre.</h2>
+        </div>
+        <p>
+            Questa sezione raccoglie le diverse parti della mia attività
+            di corsa. Non solo risultati: anche allenamento, uscite sui
+            sentieri e tutto ciò che porta da una corsa all’altra.
+        </p>
+    </div>
+
+    <div class="running-grid">
+
+        <article class="running-card">
+            <div>
+                <span class="running-card-number">01</span>
+                <h3>Strada</h3>
+                <p>
+                    Le corse su asfalto, dai primi chilometri alle distanze
+                    più lunghe. Percorsi, allenamenti e progressi nel tempo.
+                </p>
+            </div>
+            <span class="running-card-link">In arrivo</span>
+        </article>
+
+        <article class="running-card">
+            <div>
+                <span class="running-card-number">02</span>
+                <h3>Trail</h3>
+                <p>
+                    Quando la corsa incontra sentieri, dislivello e terreno
+                    naturale. Un collegamento diretto con il mondo del trekking.
+                </p>
+            </div>
+            <span class="running-card-link">In arrivo</span>
+        </article>
+
+        <article class="running-card">
+            <div>
+                <span class="running-card-number">03</span>
+                <h3>Allenamento</h3>
+                <p>
+                    Il lavoro che sta dietro alle uscite: corsa facile,
+                    qualità, forza e preparazione specifica per gli obiettivi.
+                </p>
+            </div>
+            <span class="running-card-link">In arrivo</span>
+        </article>
+
+        <article class="running-card">
+            <div>
+                <span class="running-card-number">04</span>
+                <h3>Le gare che ho corso</h3>
+                <p>
+                    Una raccolta delle gare, con percorso, distanza,
+                    dislivello, sensazioni e risultato quando sarà disponibile.
+                </p>
+            </div>
+            <span class="running-card-link">In arrivo</span>
+        </article>
+
+    </div>
+</section>
+
+<section class="running-section">
+    <div class="running-section-heading">
+        <div>
+            <p class="eyebrow">02 — OBIETTIVI</p>
+            <h2>Correre per<br>andare più lontano.</h2>
+        </div>
+        <p>
+            La corsa entra nel progetto LYAM ON TRAIL come complemento
+            naturale al trekking: costruire resistenza, affrontare
+            distanze maggiori e arrivare preparato sulle montagne.
+        </p>
+    </div>
+
+    <div class="running-goals">
+        <div class="running-goal">
+            <span>Strada</span>
+            <strong>Costruire continuità</strong>
+            <p>Fare della corsa un'attività regolare, senza perdere il piacere di uscire.</p>
+        </div>
+
+        <div class="running-goal">
+            <span>Trail</span>
+            <strong>Portare la corsa in montagna</strong>
+            <p>Unire chilometri e dislivello, passando gradualmente dai sentieri alle gare.</p>
+        </div>
+
+        <div class="running-goal">
+            <span>Distanza</span>
+            <strong>Andare oltre</strong>
+            <p>Preparare progressivamente distanze più lunghe e nuovi obiettivi.</p>
+        </div>
+    </div>
+</section>
+
+<section class="running-section">
+    <div class="running-note">
+        <p class="eyebrow">03 — DATI E ALLENAMENTO</p>
+        <h2>Il dettaglio arriva<br>con la strada percorsa.</h2>
+        <p>
+            In questa pagina inserirò progressivamente dati reali delle
+            attività, allenamenti, percorsi e gare. L'obiettivo è mantenere
+            separati i racconti personali dai dati delle singole attività,
+            così come avviene per i cammini.
+        </p>
+        <a href="https://www.strava.com/athletes/113927710" target="_blank" rel="noopener">
+            Guarda le attività su Strava ↗
+        </a>
+    </div>
+</section>
+
+<section class="running-section running-follow">
+    <p class="eyebrow">04 — SEGUIMI</p>
+    <h2>Altri chilometri<br>fuori dallo schermo.</h2>
+
+    <div class="running-follow-links">
+        <a href="https://www.instagram.com/lyam.danese" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.strava.com/athletes/113927710" target="_blank" rel="noopener">Strava</a>
+        <a href="https://www.komoot.com/it-it/user/556538882209" target="_blank" rel="noopener">Komoot</a>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-brand">
+        LYAM <span>ON TRAIL</span>
+    </div>
+
+    <div class="footer-links">
+        <a href="cammini.html">Cammini & Trekking</a>
+        <a href="corsa.html">Corsa</a>
+        <a href="escursioni.html">Escursioni</a>
+        <a href="attrezzatura.html">Attrezzatura</a>
+        <a href="diario.html">Diario</a>
+        <a href="chi-sono.html">Chi sono</a>
+    </div>
+
+    <div class="footer-socials small">
+        <a href="https://www.instagram.com/lyam.danese" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.strava.com/athletes/113927710" target="_blank" rel="noopener">Strava</a>
+        <a href="https://www.komoot.com/it-it/user/556538882209" target="_blank" rel="noopener">Komoot</a>
+    </div>
+
+    <p class="copyright">© 2026 LYAM ON TRAIL</p>
+
+</footer>
+
+</body>
+</html>
