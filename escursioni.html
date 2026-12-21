@@ -131,61 +131,115 @@
 </footer>
 
 <script>
-async function loadExcursions() {
-    const container = document.getElementById("excursion-list");
-
+function safeExternalUrl(value) {
     try {
-        const response = await fetch("escursioni-data.json", { cache: "no-store" });
-        if (!response.ok) throw new Error("Dati non disponibili");
-
-        const data = await response.json();
-        const activities = Array.isArray(data.activities) ? data.activities : [];
-
-        if (!activities.length) {
-            container.innerHTML = '<div class="excursion-empty">Nessuna escursione pubblicata.</div>';
-            return;
-        }
-
-        activities.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-
-        container.innerHTML = activities.map(activity => {
-            const date = activity.date
-                ? new Date(activity.date + "T12:00:00").toLocaleDateString("it-IT", {
-                    day: "2-digit", month: "long", year: "numeric"
-                  })
-                : "";
-
-            return `
-                <article class="excursion-card">
-                    <div class="excursion-card-top">
-                        <div>
-                            <span class="location">${activity.location || ""}</span>
-                            <h3>${activity.title || "Escursione"}</h3>
-                            <p class="excursion-text">${activity.description || ""}</p>
-                        </div>
-                        <span class="excursion-card-date">${date}</span>
-                    </div>
-
-                    <div class="excursion-stats">
-                        <div class="excursion-stat"><span>Distanza</span><strong>${activity.distance_km ?? "—"} km</strong></div>
-                        <div class="excursion-stat"><span>Durata</span><strong>${activity.duration || "—"}</strong></div>
-                        <div class="excursion-stat"><span>Dislivello +</span><strong>${activity.elevation_gain_m ?? "—"} m</strong></div>
-                        <div class="excursion-stat"><span>Dislivello −</span><strong>${activity.elevation_loss_m ?? "—"} m</strong></div>
-                    </div>
-
-                    <div class="excursion-links">
-                        ${activity.komoot_url ? `<a href="${activity.komoot_url}" target="_blank" rel="noopener">Komoot ↗</a>` : ""}
-                        ${activity.diary_url ? `<a href="${activity.diary_url}">Diario ↗</a>` : ""}
-                    </div>
-                </article>
-            `;
-        }).join("");
-
-    } catch (error) {
-        container.innerHTML = '<div class="excursion-empty">Impossibile caricare le escursioni. Controlla che <strong>escursioni-data.json</strong> sia presente nella stessa cartella del sito.</div>';
+        const url = new URL(value);
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch {
+        return "";
     }
 }
 
+function addStat(parent, label, value) {
+    const item = document.createElement("div");
+    item.className = "excursion-stat";
+    const caption = document.createElement("span");
+    caption.textContent = label;
+    const strong = document.createElement("strong");
+    strong.textContent = value;
+    item.append(caption, strong);
+    parent.append(item);
+}
+
+function renderActivity(activity) {
+    const article = document.createElement("article");
+    article.className = "excursion-card";
+
+    const top = document.createElement("div");
+    top.className = "excursion-card-top";
+    const info = document.createElement("div");
+
+    const location = document.createElement("span");
+    location.className = "location";
+    location.textContent = activity.location || "";
+
+    const title = document.createElement("h3");
+    title.textContent = activity.title || "Escursione";
+
+    info.append(location, title);
+
+    if (activity.description) {
+        const description = document.createElement("p");
+        description.className = "excursion-text";
+        description.textContent = activity.description;
+        info.append(description);
+    }
+
+    const date = document.createElement("span");
+    date.className = "excursion-card-date";
+    if (activity.date && /^\\d{4}-\\d{2}-\\d{2}$/.test(activity.date)) {
+        date.textContent = new Date(activity.date + "T12:00:00").toLocaleDateString("it-IT", {
+            day: "2-digit", month: "long", year: "numeric"
+        });
+    }
+
+    top.append(info, date);
+    article.append(top);
+
+    const stats = document.createElement("div");
+    stats.className = "excursion-stats";
+    addStat(stats, "Distanza", activity.distance_km == null ? "—" : activity.distance_km + " km");
+    addStat(stats, "Durata", activity.duration || "—");
+    addStat(stats, "Dislivello +", activity.elevation_gain_m == null ? "—" : activity.elevation_gain_m + " m");
+    addStat(stats, "Dislivello −", activity.elevation_loss_m == null ? "—" : activity.elevation_loss_m + " m");
+    article.append(stats);
+
+    const links = document.createElement("div");
+    links.className = "excursion-links";
+    const komoot = safeExternalUrl(activity.komoot_url);
+    if (komoot) {
+        const link = document.createElement("a");
+        link.href = komoot;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Komoot ↗";
+        links.append(link);
+    }
+    if (typeof activity.diary_url === "string" && /^[a-zA-Z0-9._/-]+\\.html(?:#[\\w-]+)?$/.test(activity.diary_url)) {
+        const link = document.createElement("a");
+        link.href = activity.diary_url;
+        link.textContent = "Diario ↗";
+        links.append(link);
+    }
+    if (links.childElementCount) article.append(links);
+    return article;
+}
+
+async function loadExcursions() {
+    const container = document.getElementById("excursion-list");
+    try {
+        const response = await fetch("escursioni-data.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Dati non disponibili");
+        const data = await response.json();
+        const activities = Array.isArray(data.activities) ? [...data.activities] : [];
+        activities.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        container.replaceChildren();
+
+        if (!activities.length) {
+            const empty = document.createElement("div");
+            empty.className = "excursion-empty";
+            empty.textContent = "Nessuna escursione pubblicata.";
+            container.append(empty);
+            return;
+        }
+        activities.forEach(activity => container.append(renderActivity(activity)));
+    } catch (error) {
+        const message = document.createElement("div");
+        message.className = "excursion-empty";
+        message.textContent = "Impossibile caricare le escursioni. Verifica che escursioni-data.json sia presente nella stessa cartella del sito.";
+        container.replaceChildren(message);
+    }
+}
 loadExcursions();
 </script>
 </body>
